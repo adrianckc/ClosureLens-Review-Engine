@@ -1,0 +1,6 @@
+include LICENSE NOTICE THIRD_PARTY_NOTICES.md README.md README.zh-HK.md SECURITY.md CONTRIBUTING.md CHANGELOG.md
+include pyproject.toml test_standalone.py test_examples.py verify_wheel.py verify_source.py
+recursive-include closurelens_review *.py
+recursive-include examples *.json
+recursive-include docs *.md
+global-exclude *.pyc

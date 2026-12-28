@@ -1,0 +1,10 @@
+ClosureLens Review Engine
+Copyright (c) 2026 Adrian Choy (@adrianckc)
+
+Standalone core derived from ClosureLens-Public v2.1.0
+https://github.com/adrianckc/ClosureLens-Public/tree/e9c2765113527e4aa65a8103ef7f431a1d02c240
+
+Original work included in this standalone repository is licensed under Apache-2.0.
+The full ClosureLens Dashboard and other repositories retain their separate terms.
+Third-party material retains its own terms; see THIRD_PARTY_NOTICES.md.
+Unicode 16.0 DerivedCoreProperties data is acknowledged, copyright (c) 2024 Unicode, Inc.

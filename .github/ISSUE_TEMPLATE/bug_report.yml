@@ -1,0 +1,19 @@
+name: Bug report
+description: Report an engine issue with synthetic evidence only.
+body:
+  - type: textarea
+    attributes:
+      label: Reproduction
+      description: Synthetic case only; do not include company/customer evidence, real identifiers or credentials.
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Engine version and Python version
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Expected versus actual result
+    validations:
+      required: true
