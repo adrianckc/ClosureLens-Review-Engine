@@ -6,6 +6,8 @@ A deterministic, local Python library and CLI for reviewing normalized, time-bou
 
 ## MCP + Agent Skill
 
+**Optional event-driven lab:** [SOC Event Gateway v1.0.0](https://github.com/adrianckc/ClosureLens-Public/blob/soc-events-v1.0.0/soc_events/README.md) accepts signed, fixed synthetic events for the pinned standalone ClosureLens Review Engine engine via a shared local-only HTTP gateway, with persistent deduplication, bounded queue/retries and human review. It is a separate optional capability, not a live integration or operational approval; existing app/CLI/MCP behavior remains unchanged.
+
 Version 2.2.0 adds a read-only local stdio MCP and the repository-scoped `soc-evidence-review` Skill. The existing CLI/library, Apache-2.0 terms, and default dependency boundary are unchanged. Default MCP accepts only six bundled synthetic demos; normalized case objects require explicit operator opt-in and authorized data. It cannot read arbitrary files, query a live SIEM or approve closure. [Install and verify the integration](docs/MCP.md).
 
 ## Quick start
