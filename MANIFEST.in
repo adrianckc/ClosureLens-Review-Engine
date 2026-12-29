@@ -1,6 +1,9 @@
 include LICENSE NOTICE THIRD_PARTY_NOTICES.md README.md README.zh-HK.md SECURITY.md CONTRIBUTING.md CHANGELOG.md
-include pyproject.toml test_standalone.py test_examples.py verify_wheel.py verify_source.py
+include pyproject.toml test_standalone.py test_examples.py test_mcp.py verify_wheel.py verify_source.py verify_mcp.py
 recursive-include closurelens_review *.py
+include closurelens_review/mcp_cases.json
+include .agents/skills/soc-evidence-review/SKILL.md
+include .agents/skills/soc-evidence-review/references/result-contract.md
 recursive-include examples *.json
 recursive-include docs *.md
 global-exclude *.pyc

@@ -7,3 +7,6 @@ dist/
 .env
 *.log
 output/
+
+source-dist/
+output-codex-mcp-smoke.jsonl

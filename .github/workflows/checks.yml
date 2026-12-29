@@ -28,6 +28,8 @@ jobs:
           python -m pip install "setuptools>=77.0.3"
           python -c "from setuptools.build_meta import build_sdist; build_sdist('source-dist')"
           python verify_source.py source-dist
+      - name: Check installed MCP extra using real local stdio
+        run: python verify_mcp.py dist
   supply-chain:
     runs-on: ubuntu-24.04
     timeout-minutes: 12
@@ -57,3 +59,10 @@ jobs:
           "$RUNNER_TEMP/runtime/bin/python" -m pip freeze --exclude closurelens-review > "$RUNNER_TEMP/installed.txt"
           python -m pip install pip-audit==2.10.1
           python -m pip_audit --strict --disable-pip --no-deps -r "$RUNNER_TEMP/installed.txt"
+      - name: Audit optional MCP runtime dependencies
+        run: |
+          python -m venv "$RUNNER_TEMP/mcp-runtime"
+          "$RUNNER_TEMP/mcp-runtime/bin/python" -m pip install --only-binary=:all: ".[mcp]"
+          "$RUNNER_TEMP/mcp-runtime/bin/python" -m pip check
+          "$RUNNER_TEMP/mcp-runtime/bin/python" -m pip freeze --exclude closurelens-review > "$RUNNER_TEMP/mcp-installed.txt"
+          python -m pip_audit --strict --disable-pip --no-deps -r "$RUNNER_TEMP/mcp-installed.txt"

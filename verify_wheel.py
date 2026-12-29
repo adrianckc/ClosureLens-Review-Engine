@@ -13,7 +13,7 @@ from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parent
-MODULES = {"__init__.py", "__main__.py", "core.py", "quality.py", "reader.py"}
+MODULES = {"__init__.py", "__main__.py", "core.py", "quality.py", "reader.py", "mcp_server.py", "mcp_cases.json"}
 NOTICES = {"LICENSE", "NOTICE", "THIRD_PARTY_NOTICES.md"}
 
 
@@ -36,7 +36,8 @@ def check_contents(path):
             or header["Version"] != project["version"]
             or header["License-Expression"] != "Apache-2.0"
             or set(header.get_all("License-File", [])) != NOTICES
-            or header.get_all("Requires-Dist") != ["pydantic==2.12.5"]
+            or set(header.get_all("Requires-Dist", [])) != {"pydantic==2.12.5", 'mcp==1.30.0; extra == "mcp"'}
+            or header.get_all("Provides-Extra") != ["mcp"]
         ):
             raise ValueError("Review the distribution license or runtime boundary")
     return project["version"]
@@ -81,6 +82,7 @@ def exercise(wheel, folder, wheelhouse):
         "uvicorn",
         "yaml",
         "playwright",
+        "mcp",
     ]
     check = (
         "import importlib.util as u, closurelens_review as c; "

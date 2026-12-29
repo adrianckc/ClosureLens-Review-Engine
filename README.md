@@ -1,8 +1,12 @@
 # ClosureLens Review Engine
 
-**2.1.1 — standalone review engine.** Original work licensed under Apache-2.0. Install from this repository; the package is not published to PyPI.
+**2.2.0 — standalone review engine + optional local MCP.** Original work licensed under Apache-2.0. Install from this repository; the package is not published to PyPI.
 
 A deterministic, local Python library and CLI for reviewing normalized, time-bounded SOC closure evidence. It compares the original review cutoff with the current evidence cutoff, deduplicates facts by logical source and event ID, verifies citations and coverage, and exposes blockers for human review. No server, model, credentials, SIEM connection, or ticket automation is required.
+
+## MCP + Agent Skill
+
+Version 2.2.0 adds a read-only local stdio MCP and the repository-scoped `soc-evidence-review` Skill. The existing CLI/library, Apache-2.0 terms, and default dependency boundary are unchanged. Default MCP accepts only six bundled synthetic demos; normalized case objects require explicit operator opt-in and authorized data. It cannot read arbitrary files, query a live SIEM or approve closure. [Install and verify the integration](docs/MCP.md).
 
 ## Quick start
 

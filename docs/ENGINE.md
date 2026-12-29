@@ -1,8 +1,8 @@
 # ClosureLens Review · local evidence engine
 
-**2.1.1 standalone.** The original code in this repository is licensed under [Apache-2.0](../LICENSE). Copyright (c) 2026 Adrian Choy (@adrianckc). Third-party materials retain their own licenses. This package is not published to PyPI.
+**2.2.0 standalone.** The original code in this repository is licensed under [Apache-2.0](../LICENSE). Copyright (c) 2026 Adrian Choy (@adrianckc). Third-party materials retain their own licenses. This package is not published to PyPI.
 
-Review structured synthetic cases without the web server, seven tool snapshots, browser, AI or network access. The only direct runtime dependency is Pydantic. Use Python 3.12 or newer and a fresh virtual environment. From the checkout root run the following commands.
+Review structured synthetic cases without the web server, seven tool snapshots, browser, AI or network access. The base runtime dependency is Pydantic. The optional local MCP extra is documented separately in [MCP.md](MCP.md). Use Python 3.12 or newer and a fresh virtual environment. From the checkout root run the following commands.
 
 ```sh
 python -m pip install .
@@ -37,7 +37,7 @@ LAB-001 starts with two supported zero-count claims. The later receipt E2 change
 
 ## 香港繁體中文
 
-這是 `2.1.1` 獨立版，原創程式碼採用 Apache-2.0，第三方材料保留原授權。只需安裝上面的核心套件，即可用合成個案離線覆核。毋須啟動網頁、其他七個工具或模型。調查對象、自訂檢查和證據識別碼都要有可見字元，原文會保留作比對及計算摘要。
+這是 `2.2.0` 獨立版，原創程式碼採用 Apache-2.0，第三方材料保留原授權。只需安裝上面的核心套件，即可用合成個案離線覆核。毋須啟動網頁、其他七個工具或模型。調查對象、自訂檢查和證據識別碼都要有可見字元，原文會保留作比對及計算摘要。
 
 先看 `trace.facts` 的事件時間，再按索引對照 `trace.receipts` 的接收時間。兩份匯出可能來自同一筆事件，不能當作兩個獨立證人。`trace.judgments` 列出判斷及引證，`trace.missing` 列出缺口。另須查看 `review.holds`，確認有沒有尚未納入的收據或缺口確認紀錄。原始 JSON 包含識別資料，只可在本機使用。只有人工覆核人可以作決定，工具不會更改工單或 SIEM。
 

@@ -2,6 +2,8 @@
 
 The standalone package contains no bundled React, React DOM, Scheduler or PyYAML implementation. Their original upstream notices are retained below for attribution history. Pydantic is an external runtime dependency under MIT; its installed distribution and transitive dependencies retain their own licenses. See https://pypi.org/project/pydantic/2.12.5/ and https://github.com/pydantic/pydantic/blob/v2.12.5/LICENSE .
 
+Optional MCP adapter uses the external official MCP Python SDK 1.30.0 (MIT): https://github.com/modelcontextprotocol/python-sdk/blob/v1.30.0/LICENSE and https://pypi.org/project/mcp/1.30.0/. It is not bundled; installed distributions and transitive dependencies retain their own licenses.
+
 ## Unicode Character Database 16.0
 
 The identifier validation pattern in closurelens_review/quality.py references Unicode 16.0 DerivedCoreProperties, copyright © 2024 Unicode, Inc. The Unicode data notice and license apply to any derived data, not the project original code. Source: https://www.unicode.org/Public/16.0.0/ucd/DerivedCoreProperties.txt ; license: https://www.unicode.org/license.txt .
